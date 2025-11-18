@@ -1,0 +1,9 @@
+image: node:20.11.0
+
+ai-code-review:
+  stage: review
+  script:
+    echo "Target reviewer found, triggering AI code review..."
+    node ai-code-review.js
+  rules:
+    - if: "$CI_PIPELINE_SOURCE == 'merge_request_event'"
